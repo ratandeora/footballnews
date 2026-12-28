@@ -3,12 +3,13 @@ import { Poppins } from 'next/font/google';
 import Script from 'next/script';
 import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
+import { SITE_NAME } from '@/lib/brand';
 import './globals.css';
 
 const poppins = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], variable: '--font-poppins', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: { default: 'Pitchside | Football news, live scores and stats', template: '%s | Pitchside' },
+  title: { default: `${SITE_NAME} | Football news, live scores and stats`, template: `%s | ${SITE_NAME}` },
   description: 'Football-only news, live scores, league tables, match centres and player stats.',
 };
 

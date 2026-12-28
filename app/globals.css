@@ -1,24 +1,24 @@
 /* ==========================================================================
-   Pitchside - football news prototype
+   1010soccer - football news prototype
    Global stylesheet for the whole app (imported once in app/layout.tsx). Dark theme by default, light theme
    via [data-theme="light"] on <html>.
-   Look and feel: warm gold on near-black, Poppins type, fully round shapes, and a faint stadium atmosphere
+   Look and feel: logo red on near-black, Poppins type, fully round shapes, and a faint stadium atmosphere
    (night-sky glow at the top, turf glow at the bottom).
    ========================================================================== */
 
 /* ---------- 1. Tokens ---------- */
 :root {
-  --bg: #0a0a09;
-  --bg-2: #0f0f0d;
-  --card: #151512;
-  --card-2: #1d1c17;
-  --line: #2d2b21;
-  --text: #f6f2e7;
-  --muted: #aaa48f;
-  --faint: #78735f;
-  --accent: #c8b979;
-  --accent-ink: #17140a;
-  --accent-soft: rgba(200, 185, 121, .12);
+  --bg: #0a0a0a;
+  --bg-2: #101010;
+  --card: #161616;
+  --card-2: #1e1e1e;
+  --line: #2c2c2c;
+  --text: #f6f4f4;
+  --muted: #a8a3a3;
+  --faint: #767070;
+  --accent: #ed2629; /* the red of the 1010soccer logo */
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(237, 38, 41, .13);
   --sky: rgba(70, 112, 176, .22);
   --turf: rgba(34, 110, 48, .24);
   --blue: #4c93ff;
@@ -33,20 +33,20 @@
   --display: var(--font-poppins), 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 [data-theme="light"] {
-  --bg: #f5f2e9;
+  --bg: #f6f4f4;
   --bg-2: #ffffff;
   --card: #ffffff;
-  --card-2: #f3efe3;
-  --line: #e4dfcd;
-  --text: #17140a;
-  --muted: #62594a;
-  --faint: #8d8672;
-  --accent: #7a6a26;
+  --card-2: #f3f0f0;
+  --line: #e7e2e2;
+  --text: #161212;
+  --muted: #5f5757;
+  --faint: #8c8484;
+  --accent: #c91d20;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(122, 106, 38, .1);
+  --accent-soft: rgba(201, 29, 32, .09);
   --sky: rgba(70, 112, 176, .13);
   --turf: rgba(34, 110, 48, .1);
-  --shadow: 0 10px 28px rgba(40, 32, 8, .1);
+  --shadow: 0 10px 28px rgba(40, 20, 20, .1);
 }
 
 /* ---------- 2. Base ---------- */
@@ -82,19 +82,9 @@ table { border-spacing: 0; }
   border-bottom: 1px solid var(--line);
 }
 .hdr-top { display: flex; align-items: center; gap: 18px; height: 64px; }
-.logo {
-  display: flex; align-items: center; gap: 11px;
-  font: 800 19px/1 var(--display); text-transform: uppercase; letter-spacing: .06em;
-}
-.logo em { font-style: normal; color: var(--accent); }
-/* Round dark badge with a gold ring, echoing the round holder idea of the reference theme. */
-.logo-mark {
-  width: 42px; height: 42px; border-radius: 50%;
-  background: #0b0b0a; color: var(--accent);
-  box-shadow: inset 0 0 0 2px var(--accent), 0 4px 14px rgba(0, 0, 0, .25);
-  display: grid; place-items: center;
-}
-.logo-mark svg { width: 24px; height: 24px; }
+.logo { display: flex; align-items: center; }
+.logo img { display: block; height: 42px; width: auto; }
+.ftr .logo img { height: 56px; }
 .search { position: relative; flex: 1; max-width: 440px; margin-left: 12px; }
 .search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--muted); }
 .search input {

@@ -1,5 +1,5 @@
 /**
- * Demo data for the Pitchside prototype. Every team, score, player and stat is made up.
+ * Demo data for the 1010soccer prototype. Every team, score, player and stat is made up.
  * This is the single place to swap for a real API later: keep the exported function names
  * (getFixture, getMatchDetail, getPlayer, ...) and return the same shapes.
  */

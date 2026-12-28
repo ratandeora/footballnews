@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { LOGO_H, LOGO_SRC, LOGO_W, SITE_NAME } from '@/lib/brand';
 import { LEAGUES, NAV_LEAGUES, liveCount } from '@/lib/data';
 import { Nav, type NavItem } from './Nav';
 import { ThemeToggle } from './ThemeToggle';
@@ -16,13 +17,8 @@ export function Header() {
   return (
     <header className="hdr">
       <div className="wrap hdr-top">
-        <Link className="logo" href="/">
-          <span className="logo-mark">
-            <Icon name="ball" />
-          </span>
-          <span>
-            Pitch<em>side</em>
-          </span>
+        <Link className="logo" href="/" aria-label={`${SITE_NAME} home`}>
+          <img src={LOGO_SRC} width={LOGO_W} height={LOGO_H} alt={SITE_NAME} />
         </Link>
         <div className="search" role="search">
           <Icon name="search" />

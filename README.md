@@ -1,4 +1,4 @@
-# Pitchside
+# 1010soccer
 
 Football-only news site: news, ongoing competitions, league tables, match centres and player stats.
 Built with Next.js (App Router) and TypeScript. All data is demo data.
@@ -14,7 +14,7 @@ npm run start    # serve the production build
 
 ## Theme
 
-Warm gold (`#c8b979`) on near-black with Poppins type, round shapes, and a faint stadium glow (night sky at the top, turf at the bottom). The light theme uses a darker gold so text stays readable. All colours and fonts are tokens at the top of `app/globals.css` and `app/layout.tsx`.
+The red of the logo (`#ed2629`) on near-black with Poppins type, round shapes, and a faint stadium glow (night sky at the top, turf at the bottom). The light theme uses a deeper red so text stays readable. The brand name and logo live in `lib/brand.ts` and `public/brand/`. Colours and fonts are tokens at the top of `app/globals.css` and `app/layout.tsx`.
 
 ## Routes
 

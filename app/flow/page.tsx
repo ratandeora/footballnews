@@ -70,7 +70,7 @@ export default function FlowPage() {
 
       <div className="sec-h"><h2>The fan journey</h2></div>
       <div className="card story">
-        {['Opens Pitchside', 'Sees live scores and top football news', 'Picks a league', 'Picks a match', 'Reads lineups and player stats', 'Opens a player profile'].map((s, i, a) => (
+        {['Opens 1010soccer', 'Sees live scores and top football news', 'Picks a league', 'Picks a match', 'Reads lineups and player stats', 'Opens a player profile'].map((s, i, a) => (
           <Fragment key={s}>
             <span>{s}</span>
             {i < a.length - 1 && <i>&rarr;</i>}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Icon } from './ui';
+import { LOGO_H, LOGO_SRC, LOGO_W, SITE_NAME } from '@/lib/brand';
 
 export function Footer() {
   return (
@@ -7,13 +7,8 @@ export function Footer() {
       <div className="wrap">
         <div className="ftr-grid">
           <div>
-            <Link className="logo" href="/" style={{ color: 'var(--text)' }}>
-              <span className="logo-mark">
-                <Icon name="ball" />
-              </span>
-              <span>
-                Pitch<em>side</em>
-              </span>
+            <Link className="logo" href="/" aria-label={`${SITE_NAME} home`}>
+              <img src={LOGO_SRC} width={LOGO_W} height={LOGO_H} alt={SITE_NAME} />
             </Link>
             <p style={{ marginTop: 14, maxWidth: 340 }}>
               Football news, live scores, league tables and player stats in one place. Only football, nothing else.
@@ -48,7 +43,7 @@ export function Footer() {
           </div>
         </div>
         <div className="ftr-note">
-          <span>&copy; 2026 Pitchside. Prototype for design review.</span>
+          <span>&copy; 2026 {SITE_NAME}. Prototype for design review.</span>
           <span>Demo data only. Club names are used as placeholders; no official logos.</span>
         </div>
       </div>
