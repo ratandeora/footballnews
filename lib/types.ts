@@ -69,8 +69,25 @@ export interface Scorer {
   pos: string;
 }
 
+export interface Author {
+  slug: string;
+  name: string;
+  initials: string;
+  role: string;
+  bio: string;
+  /** topics this author covers, shown as chips */
+  beat: string[];
+  location: string;
+  joined: string;
+  /** avatar colours */
+  c1: string;
+  c2: string;
+}
+
 export interface NewsItem {
   slug: string;
+  /** author slug, see AUTHORS in lib/data.ts */
+  author: string;
   tag: string;
   title: string;
   time: string;

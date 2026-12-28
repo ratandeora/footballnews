@@ -4,7 +4,7 @@
  * (getFixture, getMatchDetail, getPlayer, ...) and return the same shapes.
  */
 import type {
-  Fixture, League, LeagueId, MatchDetail, NewsItem, PlayerBasic, PlayerDetail, Scorer, TableRow, Team,
+  Author, Fixture, League, LeagueId, MatchDetail, NewsItem, PlayerBasic, PlayerDetail, Scorer, TableRow, Team,
 } from './types';
 
 /* ---------------------------------- Teams --------------------------------- */
@@ -152,7 +152,7 @@ export const SCORERS: Scorer[] = SC.map(([name, team, goals, assists, apps, pos]
 /* ---------------------------------- News ---------------------------------- */
 export const NEWS: NewsItem[] = [
   {
-    slug: 'title-race-knife-edge', tag: 'Premier League', league: 'pl', time: '35 min ago', readTime: '5 min read',
+    slug: 'title-race-knife-edge', author: 'aarav-mehta', tag: 'Premier League', league: 'pl', time: '35 min ago', readTime: '5 min read',
     title: 'Title race on a knife edge as the top two meet at the Etihad',
     lead: 'Three points separate the top two. We look at form, fitness and the matchups that could swing a game neither side can afford to lose.',
     gradient: 'linear-gradient(135deg,#0d3b66,#1f6fb2 60%,#0a2540)', icon: 'ball', pair: ['mci', 'ars'],
@@ -165,15 +165,42 @@ export const NEWS: NewsItem[] = [
       'Both managers have a full squad to pick from, which means the bench could matter as much as the starting eleven when the game opens up late on.',
     ],
   },
-  { slug: 'january-window-midfield', tag: 'Transfers', time: '2 h ago', readTime: '4 min read', title: 'January window: five clubs lining up midfield reinforcements', gradient: 'linear-gradient(135deg,#4a1d6b,#a23b72)', icon: 'swap' },
-  { slug: 'clasico-countdown', tag: 'La Liga', league: 'll', time: '3 h ago', readTime: '6 min read', title: 'Clasico countdown: form guide, injuries and probable line-ups', gradient: 'linear-gradient(135deg,#7a0f2e,#1e3a8a)', icon: 'ball' },
-  { slug: 'europe-returns-january', tag: 'Champions League', league: 'ucl', time: '5 h ago', readTime: '7 min read', title: 'Europe returns in January: who needs to improve before the knockouts?', gradient: 'linear-gradient(135deg,#0a1f5c,#2563eb)', icon: 'trophy' },
-  { slug: 'five-numbers-defence', tag: 'Analysis', league: 'pl', time: '6 h ago', readTime: '8 min read', title: "Five numbers that explain the league's most improved defence", gradient: 'linear-gradient(135deg,#134e4a,#0f766e)', icon: 'chart' },
-  { slug: 'milan-derby-all-square', tag: 'Serie A', league: 'sa', time: '7 h ago', readTime: '3 min read', title: 'Milan derby heads into the final quarter all square', gradient: 'linear-gradient(135deg,#7f1d1d,#111827)', icon: 'ball' },
-  { slug: 'contract-watch', tag: 'Transfers', time: 'Yesterday', readTime: '5 min read', title: 'Contract watch: the stars who could be free agents next summer', gradient: 'linear-gradient(135deg,#7c2d12,#c2410c)', icon: 'swap' },
-  { slug: 'winter-break-verdict', tag: 'Bundesliga', league: 'bl', time: 'Yesterday', readTime: '6 min read', title: 'Winter break verdict: the best and worst of the first half', gradient: 'linear-gradient(135deg,#7f1d1d,#b91c1c)', icon: 'chart' },
+  { slug: 'january-window-midfield', author: 'daniel-okafor', tag: 'Transfers', time: '2 h ago', readTime: '4 min read', title: 'January window: five clubs lining up midfield reinforcements', gradient: 'linear-gradient(135deg,#4a1d6b,#a23b72)', icon: 'swap' },
+  { slug: 'clasico-countdown', author: 'sofia-marin', tag: 'La Liga', league: 'll', time: '3 h ago', readTime: '6 min read', title: 'Clasico countdown: form guide, injuries and probable line-ups', gradient: 'linear-gradient(135deg,#7a0f2e,#1e3a8a)', icon: 'ball' },
+  { slug: 'europe-returns-january', author: 'riya-kapoor', tag: 'Champions League', league: 'ucl', time: '5 h ago', readTime: '7 min read', title: 'Europe returns in January: who needs to improve before the knockouts?', gradient: 'linear-gradient(135deg,#0a1f5c,#2563eb)', icon: 'trophy' },
+  { slug: 'five-numbers-defence', author: 'aarav-mehta', tag: 'Analysis', league: 'pl', time: '6 h ago', readTime: '8 min read', title: "Five numbers that explain the league's most improved defence", gradient: 'linear-gradient(135deg,#134e4a,#0f766e)', icon: 'chart' },
+  { slug: 'milan-derby-all-square', author: 'sofia-marin', tag: 'Serie A', league: 'sa', time: '7 h ago', readTime: '3 min read', title: 'Milan derby heads into the final quarter all square', gradient: 'linear-gradient(135deg,#7f1d1d,#111827)', icon: 'ball' },
+  { slug: 'contract-watch', author: 'daniel-okafor', tag: 'Transfers', time: 'Yesterday', readTime: '5 min read', title: 'Contract watch: the stars who could be free agents next summer', gradient: 'linear-gradient(135deg,#7c2d12,#c2410c)', icon: 'swap' },
+  { slug: 'winter-break-verdict', author: 'riya-kapoor', tag: 'Bundesliga', league: 'bl', time: 'Yesterday', readTime: '6 min read', title: 'Winter break verdict: the best and worst of the first half', gradient: 'linear-gradient(135deg,#7f1d1d,#b91c1c)', icon: 'chart' },
 ];
 export const getNews = (slug: string) => NEWS.find((n) => n.slug === slug);
+
+/* --------------------------------- Authors --------------------------------- */
+/** Demo writers. Names and bios are made up; swap for the real newsroom or a CMS later. */
+export const AUTHORS: Author[] = [
+  {
+    slug: 'aarav-mehta', name: 'Aarav Mehta', initials: 'AM', role: 'Premier League correspondent',
+    bio: 'Covers the title race and the big weekend fixtures. Reports from the touchline and turns match data into plain-language previews and reactions.',
+    beat: ['Premier League', 'Match reports', 'Analysis'], location: 'Manchester', joined: 'Joined 2021', c1: '#1f6fb2', c2: '#0d3b66',
+  },
+  {
+    slug: 'sofia-marin', name: 'Sofia Marin', initials: 'SM', role: 'Europe correspondent',
+    bio: 'Follows La Liga and Serie A week in, week out. Known for derby previews, injury watches and probable line-up reports.',
+    beat: ['La Liga', 'Serie A', 'Derbies'], location: 'Madrid', joined: 'Joined 2020', c1: '#b91c3c', c2: '#7a0f2e',
+  },
+  {
+    slug: 'daniel-okafor', name: 'Daniel Okafor', initials: 'DO', role: 'Transfers editor',
+    bio: 'Tracks the transfer market, contract situations and window deadlines. Focuses on what a move means for the squad, not just the fee.',
+    beat: ['Transfers', 'Contracts', 'Squad building'], location: 'London', joined: 'Joined 2019', c1: '#a23b72', c2: '#4a1d6b',
+  },
+  {
+    slug: 'riya-kapoor', name: 'Riya Kapoor', initials: 'RK', role: 'Data and analysis writer',
+    bio: 'Writes the numbers-led pieces: season reviews, Champions League knockout previews and the stats behind the stories.',
+    beat: ['Champions League', 'Bundesliga', 'Data'], location: 'Mumbai', joined: 'Joined 2022', c1: '#0f766e', c2: '#134e4a',
+  },
+];
+export const getAuthor = (slug: string) => AUTHORS.find((a) => a.slug === slug);
+export const newsByAuthor = (slug: string) => NEWS.filter((n) => n.author === slug);
 
 /** Placeholder paragraphs for articles that have no hand-written body yet */
 export const GENERIC_BODY = [

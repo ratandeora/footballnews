@@ -30,12 +30,12 @@ export function Footer() {
               <li><Link href="/#news">Latest news</Link></li>
               <li><Link href="/league/pl#table">Tables</Link></li>
               <li><Link href="/league/pl#scorers">Top scorers</Link></li>
+              <li><Link href="/authors">Authors</Link></li>
             </ul>
           </div>
           <div>
             <h4>Prototype</h4>
             <ul>
-              <li><Link href="/flow">Project flow</Link></li>
               <li><Link href="/match/mci-ars">Match page</Link></li>
               <li><Link href="/player/erling-haaland">Player page</Link></li>
               <li><Link href="/news/title-race-knife-edge">Article page</Link></li>

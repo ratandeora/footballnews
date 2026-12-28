@@ -5,7 +5,7 @@ import { TickerCard } from '@/components/MatchRow';
 import { NewsGrid } from '@/components/NewsGrid';
 import { SideScorers, SideTable, SideTrending } from '@/components/Sidebar';
 import { Crest, Emblem, Thumb } from '@/components/ui';
-import { LEAGUE_LIST, NEWS, todayFixtures } from '@/lib/data';
+import { LEAGUE_LIST, NEWS, getAuthor, todayFixtures } from '@/lib/data';
 import type { CSSVars, NewsItem } from '@/lib/types';
 
 const DAYS: Day[] = [
@@ -65,7 +65,7 @@ export default function HomePage() {
               <h1>{hero.title}</h1>
               <p>Three points separate Arsenal and Manchester City before kick-off. Form, injuries, line-ups and the numbers that could decide it.</p>
               <div className="meta">
-                <span>Sports Desk</span>
+                <span>By {getAuthor(hero.author)?.name ?? 'Staff reporter'}</span>
                 <span>&middot;</span>
                 <span>{hero.time}</span>
                 <span>&middot;</span>

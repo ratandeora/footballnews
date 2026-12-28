@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { AuthorAvatar } from '@/components/AuthorBits';
 import { MatchRow } from '@/components/MatchRow';
 import { NewsCard } from '@/components/NewsCard';
 import { SideLive, SideTable, SideTrending } from '@/components/Sidebar';
 import { Thumb } from '@/components/ui';
-import { FIXTURES, GENERIC_BODY, NEWS, getNews } from '@/lib/data';
+import { FIXTURES, GENERIC_BODY, NEWS, getAuthor, getNews, newsByAuthor } from '@/lib/data';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -48,6 +49,8 @@ export default async function ArticlePage({ params }: Props) {
   const embed = FIXTURES.find((f) => f.league === news.league && f.status === 'live') ?? FIXTURES.find((f) => f.status === 'live');
   const sideMatches = [...FIXTURES.filter((f) => f.day.includes('today'))].sort((a, b) => Number(b.status === 'live') - Number(a.status === 'live')).slice(0, 3);
   const more = NEWS.filter((n) => n.slug !== news.slug).slice(0, 4);
+  const author = getAuthor(news.author);
+  const fromAuthor = newsByAuthor(news.author).filter((n) => n.slug !== news.slug);
 
   return (
     <main className="wrap">
@@ -64,10 +67,19 @@ export default async function ArticlePage({ params }: Props) {
             {news.lead ?? 'A closer look at the story, the numbers behind it and what it means for the table.'}
           </p>
           <div className="byline">
-            <span className="avatar">SD</span>
-            <div>
-              <b>Sports Desk</b>Published {news.time} &middot; {news.readTime}
-            </div>
+            {author ? (
+              <Link className="byline-who" href={`/author/${author.slug}`}>
+                <AuthorAvatar a={author} size={40} />
+                <div>
+                  <b>{author.name}</b>
+                  {author.role} &middot; {news.time} &middot; {news.readTime}
+                </div>
+              </Link>
+            ) : (
+              <div>
+                <b>Staff reporter</b>Published {news.time} &middot; {news.readTime}
+              </div>
+            )}
             <div className="share">
               <button type="button" className="btn sm ghost">Share</button>
               <button type="button" className="btn sm ghost hide-sm">Save</button>
@@ -91,6 +103,47 @@ export default async function ArticlePage({ params }: Props) {
             <span className="chip">Football</span>
             <span className="chip">Analysis</span>
           </div>
+
+          {author && (
+            <section className="card abox" aria-labelledby="about-author">
+              <AuthorAvatar a={author} size={84} />
+              <div className="abox-body">
+                <span className="kicker">Written by</span>
+                <h3 id="about-author">
+                  <Link href={`/author/${author.slug}`}>{author.name}</Link>
+                </h3>
+                <span className="role">{author.role}</span>
+                <p>{author.bio}</p>
+                <div className="beat">
+                  {author.beat.map((b) => (
+                    <span className="chip" key={b}>
+                      {b}
+                    </span>
+                  ))}
+                </div>
+                <div className="abox-actions">
+                  <Link className="btn sm" href={`/author/${author.slug}`}>
+                    View profile
+                  </Link>
+                  <Link className="btn sm ghost" href="/authors">
+                    All authors
+                  </Link>
+                </div>
+                {fromAuthor.length > 0 && (
+                  <div className="abox-more">
+                    <b>More from {author.name.split(' ')[0]}</b>
+                    <ul>
+                      {fromAuthor.map((n) => (
+                        <li key={n.slug}>
+                          <Link href={`/news/${n.slug}`}>{n.title}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
 
           <div className="sec-h"><h2>More stories</h2></div>
           <div className="news-grid two" style={{ padding: 0 }}>

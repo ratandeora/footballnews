@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Icon } from './ui';
 
 export interface NavItem {
   key: string;
@@ -14,6 +13,7 @@ export interface NavItem {
 function activeKey(path: string) {
   if (path === '/') return 'home';
   if (path.startsWith('/news')) return 'news';
+  if (path.startsWith('/author')) return 'authors';
   if (path.startsWith('/league/')) return path.split('/')[2];
   // match and player pages belong to the demo Premier League fixture
   if (path.startsWith('/match') || path.startsWith('/player')) return 'pl';
@@ -30,10 +30,6 @@ export function Nav({ items }: { items: NavItem[] }) {
           {i.label}
         </Link>
       ))}
-      <Link className={`proto${pathname === '/flow' ? ' on' : ''}`} href="/flow">
-        <Icon name="flow" />
-        Project flow
-      </Link>
     </nav>
   );
 }

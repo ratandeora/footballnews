@@ -24,8 +24,10 @@ The red of the logo (`#ed2629`) on near-black with Poppins type, round shapes, a
 | `/league/[id]` | League: matches, table, top scorers, news (`pl`, `ll`, `sa`, `bl`, `l1`, `ucl`, `spl`) |
 | `/match/[id]` | Match centre, for example `/match/mci-ars` |
 | `/player/[id]` | Player profile, for example `/player/erling-haaland` |
-| `/news/[slug]` | Article |
-| `/flow` | The page flow diagram |
+| `/news/[slug]` | Article with author byline and an About the author box |
+| `/authors` | Author listing |
+| `/author/[slug]` | Author profile with their stories, for example `/author/aarav-mehta` |
+| `/flow` | The page flow diagram (no longer linked from the menu or footer) |
 
 ## Where things live
 

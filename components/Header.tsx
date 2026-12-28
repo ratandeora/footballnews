@@ -11,6 +11,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'news', href: '/#news', label: 'News' },
   ...NAV_LEAGUES.map((id) => ({ key: id, href: `/league/${id}`, label: LEAGUES[id].name })),
   { key: 'transfers', href: '/#news', label: 'Transfers' },
+  { key: 'authors', href: '/authors', label: 'Authors' },
 ];
 
 export function Header() {
