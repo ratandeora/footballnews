@@ -18,7 +18,7 @@ export function MatchRow({ m, short = false }: { m: Fixture; short?: boolean }) 
       <span className="mstat">{m.time}</span>
     );
   return (
-    <Link className="mrow" href={`/match/${m.id}`}>
+    <Link className={short ? 'mrow compact' : 'mrow'} href={`/match/${m.id}`}>
       {status}
       <span className="t h">
         <span className="n">{name(m.home)}</span>

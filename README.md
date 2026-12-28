@@ -12,6 +12,10 @@ npm run build    # production build (pre-renders every page)
 npm run start    # serve the production build
 ```
 
+## Theme
+
+Warm gold (`#c8b979`) on near-black with Poppins type, round shapes, and a faint stadium glow (night sky at the top, turf at the bottom). The light theme uses a darker gold so text stays readable. All colours and fonts are tokens at the top of `app/globals.css` and `app/layout.tsx`.
+
 ## Routes
 
 | Route | Page |
